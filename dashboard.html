@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Research & Internship Pulse</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            opacity: 0.9;
+            font-size: 1.1em;
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+            padding: 30px;
+        }
+        
+        .sidebar {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            border: 2px solid #e9ecef;
+        }
+        
+        .sidebar h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            width: 100%;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .section {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border: 2px solid #e9ecef;
+        }
+        
+        .section h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 600;
+        }
+        
+        .status-submitted {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+        
+        .status-shortlisted {
+            background: #fff3e0;
+            color: #f57c00;
+        }
+        
+        .status-winner {
+            background: #e8f5e9;
+            color: #388e3c;
+        }
+        
+        .status-draft {
+            background: #f3e5f5;
+            color: #7b1fa2;
+        }
+        
+        .status-rejected {
+            background: #ffebee;
+            color: #c62828;
+        }
+        
+        .metric-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .metric-card h3 {
+            font-size: 1em;
+            opacity: 0.9;
+            margin-bottom: 10px;
+        }
+        
+        .metric-card .value {
+            font-size: 2.5em;
+            font-weight: bold;
+        }
+        
+        .progress-bar {
+            background: #e9ecef;
+            height: 10px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s;
+        }
+        
+        .info-box {
+            background: #e3f2fd;
+            border-left: 4px solid #1976d2;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        
+        .quick-links {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .link-btn {
+            background: white;
+            border: 2px solid #667eea;
+            color: #667eea;
+            padding: 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            text-align: center;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: block;
+        }
+        
+        .link-btn:hover {
+            background: #667eea;
+            color: white;
+            transform: translateX(5px);
+        }
+        
+        .notes-list {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .note-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .note-date {
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 8px;
+        }
+        
+        @media (max-width: 968px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .success-msg {
+            background: #e8f5e9;
+            color: #388e3c;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 DevPulse: Research & Career Dashboard</h1>
+            <p>Tracking CSE Semester 6 Goals | KIIT Deemed to be University</p>
+        </div>
+        
+        <div class="main-content">
+            <div>
+                <!-- Application Tracker -->
+                <div class="section">
+                    <h2>📌 Application Tracker</h2>
+                    <div id="successMsg" class="success-msg"></div>
+                    <table id="applicationTable">
+                        <thead>
+                            <tr>
+                                <th>Program</th>
+                                <th>Role</th>
+                                <th>Status</th>
+                                <th>Deadline</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                            <!-- Will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- Research Lab -->
+                <div class="section">
+                    <h2>🧠 Research Lab: Sepsis Prediction</h2>
+                    <div class="info-box">
+                        <strong>Project:</strong> Multimodal Early Sepsis Prediction via Temporal Alignment of Clinical Notes
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Daily Research Log</label>
+                        <textarea id="researchNote" rows="5" placeholder="What did you work on today? Any breakthroughs or challenges?"></textarea>
+                    </div>
+                    <button class="btn" onclick="saveResearchNote()">💾 Save Research Notes</button>
+                    
+                    <div id="notesList" class="notes-list" style="margin-top: 20px;">
+                        <!-- Notes will be populated here -->
+                    </div>
+                </div>
+            </div>
+            
+            <div>
+                <!-- Add Application Form -->
+                <div class="sidebar">
+                    <h2>📝 New Application</h2>
+                    <form onsubmit="addApplication(event)">
+                        <div class="form-group">
+                            <label>Institution / Program</label>
+                            <input type="text" id="company" placeholder="e.g. IIT Kharagpur" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Role</label>
+                            <select id="role" required>
+                                <option>Research Intern</option>
+                                <option>SDE Intern</option>
+                                <option>ML Engineer</option>
+                                <option>Data Scientist</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Current Status</label>
+                            <select id="status" required>
+                                <option>Draft</option>
+                                <option>Submitted</option>
+                                <option>Interview</option>
+                                <option>Accepted</option>
+                                <option>Rejected</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Deadline</label>
+                            <input type="date" id="deadline" required>
+                        </div>
+                        
+                        <button type="submit" class="btn">➕ Add to Tracker</button>
+                    </form>
+                </div>
+                
+                <!-- Metrics -->
+                <div class="metric-card">
+                    <h3>Profile Completion</h3>
+                    <div class="value">75%</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 75%;"></div>
+                    </div>
+                </div>
+                
+                <div class="metric-card">
+                    <h3>Semester 6 Workload</h3>
+                    <div class="value">40%</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 40%;"></div>
+                    </div>
+                </div>
+                
+                <div class="metric-card">
+                    <h3>Total Applications</h3>
+                    <div class="value" id="totalApps">3</div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div class="section">
+                    <h2>🔗 Quick Links</h2>
+                    <div class="quick-links">
+                        <a href="https://github.com" target="_blank" class="link-btn">🐙 GitHub Repo</a>
+                        <a href="https://linkedin.com" target="_blank" class="link-btn">💼 LinkedIn</a>
+                        <a href="#" class="link-btn">📄 Resume</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Initialize data from localStorage or use defaults
+        let applications = JSON.parse(localStorage.getItem('applications')) || [
+            {
+                program: "IIT Bombay SRFP",
+                role: "Research Intern",
+                status: "Submitted",
+                deadline: "2026-03-15"
+            },
+            {
+                program: "TATA Challenge",
+                role: "SDE Intern",
+                status: "Shortlisted",
+                deadline: "Completed"
+            },
+            {
+                program: "StratQuest Hackathon",
+                role: "ML Engineer",
+                status: "Winner (3rd)",
+                deadline: "Completed"
+            }
+        ];
+        
+        let researchNotes = JSON.parse(localStorage.getItem('researchNotes')) || [];
+        
+        function saveData() {
+            localStorage.setItem('applications', JSON.stringify(applications));
+            localStorage.setItem('researchNotes', JSON.stringify(researchNotes));
+        }
+        
+        function getStatusClass(status) {
+            const statusMap = {
+                'Submitted': 'status-submitted',
+                'Shortlisted': 'status-shortlisted',
+                'Winner (3rd)': 'status-winner',
+                'Draft': 'status-draft',
+                'Rejected': 'status-rejected',
+                'Accepted': 'status-winner',
+                'Interview': 'status-shortlisted'
+            };
+            return statusMap[status] || 'status-draft';
+        }
+        
+        function renderTable() {
+            const tbody = document.getElementById('tableBody');
+            tbody.innerHTML = '';
+            
+            applications.forEach((app, index) => {
+                const row = tbody.insertRow();
+                row.innerHTML = `
+                    <td>${app.program}</td>
+                    <td>${app.role}</td>
+                    <td><span class="status-badge ${getStatusClass(app.status)}">${app.status}</span></td>
+                    <td>${app.deadline}</td>
+                    <td><button onclick="deleteApplication(${index})" style="background: #c62828; color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer;">🗑️ Delete</button></td>
+                `;
+            });
+            
+            document.getElementById('totalApps').textContent = applications.length;
+        }
+        
+        function addApplication(event) {
+            event.preventDefault();
+            
+            const newApp = {
+                program: document.getElementById('company').value,
+                role: document.getElementById('role').value,
+                status: document.getElementById('status').value,
+                deadline: document.getElementById('deadline').value
+            };
+            
+            applications.push(newApp);
+            saveData();
+            renderTable();
+            
+            // Show success message
+            const msg = document.getElementById('successMsg');
+            msg.textContent = `✅ Added ${newApp.program}!`;
+            msg.style.display = 'block';
+            setTimeout(() => msg.style.display = 'none', 3000);
+            
+            // Reset form
+            event.target.reset();
+        }
+        
+        function deleteApplication(index) {
+            if (confirm('Are you sure you want to delete this application?')) {
+                applications.splice(index, 1);
+                saveData();
+                renderTable();
+            }
+        }
+        
+        function saveResearchNote() {
+            const noteText = document.getElementById('researchNote').value;
+            if (!noteText.trim()) {
+                alert('Please write something before saving!');
+                return;
+            }
+            
+            const note = {
+                date: new Date().toLocaleString(),
+                content: noteText
+            };
+            
+            researchNotes.unshift(note);
+            saveData();
+            renderNotes();
+            
+            document.getElementById('researchNote').value = '';
+            alert('✅ Research notes saved successfully!');
+        }
+        
+        function renderNotes() {
+            const notesList = document.getElementById('notesList');
+            notesList.innerHTML = '<h3 style="margin-bottom: 15px;">📖 Recent Research Logs</h3>';
+            
+            researchNotes.slice(0, 5).forEach(note => {
+                const noteDiv = document.createElement('div');
+                noteDiv.className = 'note-item';
+                noteDiv.innerHTML = `
+                    <div class="note-date">📅 ${note.date}</div>
+                    <div>${note.content}</div>
+                `;
+                notesList.appendChild(noteDiv);
+            });
+        }
+        
+        // Initial render
+        renderTable();
+        renderNotes();
+        
+        // Set today's date as default
+        document.getElementById('deadline').valueAsDate = new Date();
+    </script>
+</body>
+</html>
